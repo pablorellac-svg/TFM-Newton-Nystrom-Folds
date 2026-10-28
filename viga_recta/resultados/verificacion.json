@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "Inicialmente_recta": {
+      "passed": true,
+      "detail": null
+    },
+    "Umbral_Euler": {
+      "passed": true,
+      "detail": null
+    },
+    "Clasificacion_precritica": {
+      "passed": true,
+      "detail": null
+    },
+    "Clasificacion_bifurcacion": {
+      "passed": true,
+      "detail": null
+    },
+    "Clasificacion_postcritica": {
+      "passed": true,
+      "detail": null
+    },
+    "Reduccion_modal_fold": {
+      "passed": true,
+      "detail": null
+    },
+    "Reduccion_modal_simple": {
+      "passed": true,
+      "detail": null
+    },
+    "Elasticidad_material": {
+      "passed": true,
+      "detail": null
+    },
+    "Green_ponderado_simetrico": {
+      "passed": true,
+      "detail": null
+    },
+    "Moore_Spence_residuo": {
+      "passed": true,
+      "detail": 1.4210854715202004e-13
+    },
+    "Modo_singular": {
+      "passed": true,
+      "detail": [
+        3.735605859948742e-14,
+        356.50294668345055
+      ]
+    },
+    "Transversalidad_gamma": {
+      "passed": true,
+      "detail": null
+    },
+    "Conservacion_axial": {
+      "passed": true,
+      "detail": null
+    },
+    "Jacobiano_diferencias_finitas": {
+      "passed": true,
+      "detail": 5.926146855213004e-11
+    },
+    "Hessiano_direccional_diferencias_finitas": {
+      "passed": true,
+      "detail": 5.003763845662337e-09
+    },
+    "Espectral_vs_modal": {
+      "passed": true,
+      "detail": null
+    },
+    "Error_Nystrom_decreciente": {
+      "passed": true,
+      "detail": null
+    },
+    "Convergencia_ultimo_nivel": {
+      "passed": true,
+      "detail": 2.0344479093936663e-05
+    },
+    "Orden_observado_dos": {
+      "passed": true,
+      "detail": null
+    },
+    "Efectividad_R": {
+      "passed": true,
+      "detail": null
+    },
+    "Efectividad_A": {
+      "passed": true,
+      "detail": null
+    },
+    "Pseudoarco_sobrepasa_ambos_folds": {
+      "passed": true,
+      "detail": null
+    }
+  },
+  "passed": 22,
+  "failed": 0
+}

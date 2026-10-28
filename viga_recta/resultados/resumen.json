@@ -1,0 +1,53 @@
+{
+  "formulacion": "Viga inicialmente recta con acortamiento axial impuesto y fuerza lateral central",
+  "hipotesis": "Euler-Bernoulli; von Karman; E lineal; articulaciones flexion y desplazamiento axial retenido; sin imperfeccion inicial",
+  "parametros": {
+    "L_m": 4.0,
+    "E_kN_m2": 30000000.0,
+    "b_m": 0.2,
+    "h_m": 0.1,
+    "A_m2": 0.020000000000000004,
+    "I_m4": 1.666666666666667e-05,
+    "Pcr_Euler_kN": 308.4251375340425,
+    "rho_N0_sobre_Pcr": 1.2,
+    "compresion_inicial_kN": 370.110165040851,
+    "acortamiento_critico_mm": 2.0561675835602826,
+    "acortamiento_impuesto_mm": 2.467401100272339
+  },
+  "modelo_mono_modo": {
+    "hay_fold": true,
+    "Q_fold": 0.7562963513142172,
+    "a_fold": -0.014907119849998594,
+    "a_equilibrio": -0.02581988897471611,
+    "Pcr_kN": 308.4251375340425
+  },
+  "fold_referencia_espectral": {
+    "N_kN": -349.5480241684452,
+    "Q_kN": 0.7562837300685561,
+    "d_m": -0.014874153634377791,
+    "nharm": 2047,
+    "residual_inf": 1.0658141036401503e-14
+  },
+  "fold_nystrom_finito": {
+    "m": 256,
+    "n": 512,
+    "Q_kN": 0.75630407454765,
+    "w_mid_m": -0.014874252862179686,
+    "axial_N_kN": -349.5476784076638,
+    "error_vs_espectral_kN": 2.0344479093936663e-05,
+    "residual_aug": 7.673861546209082e-13,
+    "sigma_min": 1.8474645541834252e-14,
+    "sigma_2": 358.33175637604,
+    "tau": 12.969543867393645,
+    "gamma": 348002.72597234533,
+    "orden_observado": 2.00002043806248
+  },
+  "limitaciones": [
+    "El modelo recto perfecto presenta bifurcacion axial de Euler, no fold simple bajo sola carga axial",
+    "El snap bajo carga transversal requiere seleccionar una rama pandeada de equilibrio tras Delta>Delta_cr",
+    "El snap no constituye prueba de respuesta dinamica del salto",
+    "Von Karman es aproximacion de pendientes moderadas, no elastica exacta grandes rotaciones",
+    "El modelo presupone acortamiento impuesto; compresion axial bajo fuerza muerta es otro problema",
+    "No existe calibracion experimental; estimadores adjuntos no constituyen cotas del continuo"
+  ]
+}

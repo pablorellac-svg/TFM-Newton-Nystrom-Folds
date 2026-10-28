@@ -1,0 +1,9 @@
+tol_kN,decision,n_aceptado,tipo
+1.0,ACEPTAR,4,Diferencia entre niveles; NO cota garantizada al continuo
+0.3,ACEPTAR,8,Diferencia entre niveles; NO cota garantizada al continuo
+0.1,ACEPTAR,8,Diferencia entre niveles; NO cota garantizada al continuo
+0.03,ACEPTAR,16,Diferencia entre niveles; NO cota garantizada al continuo
+0.01,ACEPTAR,32,Diferencia entre niveles; NO cota garantizada al continuo
+0.003,ACEPTAR,64,Diferencia entre niveles; NO cota garantizada al continuo
+0.001,ACEPTAR,128,Diferencia entre niveles; NO cota garantizada al continuo
+0.0003,ACEPTAR,256,Diferencia entre niveles; NO cota garantizada al continuo
