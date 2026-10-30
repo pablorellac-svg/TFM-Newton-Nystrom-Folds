@@ -49,7 +49,7 @@ python verificar.py
 python graficos.py
 ```
 
-La ejecución completa del código pueden consumir tiempo de cálculo significativo. Para evitar variaciones de paralelismo numérico, el estudio original fijó `OPENBLAS_NUM_THREADS=1` antes de ejecutar las rutinas.
+La ejecución completa del código puede consumir tiempo de cálculo significativo. Para evitar variaciones de paralelismo numérico, el estudio original fijó `OPENBLAS_NUM_THREADS=1` antes de ejecutar las rutinas.
 
 Los archivos en `viga_recta/resultados/` corresponden a la campaña R7 archivada; están incluidos para facilitar auditoría antes de repetir los cálculos.
 
