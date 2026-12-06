@@ -1,68 +1,48 @@
-# TFM — Localización y control de folds mediante Newton–Nyström
+# TFM — Metodología Newton–Nyström adaptativa para folds simples en ecuaciones integrales no lineales
 
-**Máster en Ingeniería Matemática y Computación — Universidad Internacional de La Rioja (UNIR)**
+Pablo Orellana Cuenca — Máster en Ingeniería Matemática y Computación, UNIR.
+Material computacional de la tercera entrega: capítulo 4 y anexos A y B.
 
-Material computacional del **Capítulo 4** del Trabajo Fin de Estudios, centrado en la estimación del error y el refinamiento adaptativo del parámetro crítico de ecuaciones integrales no lineales.
+## Resultados
 
-## Casos incluidos
+| Caso | Referencia continua | Discretización | Orden observado |
+|---|---:|---|---:|
+| Bratu R4 | 3.513830719125161 | PI2 | 4 |
+| Viga R7 | 0.756283730068554 kN | Gauss compuesto de dos puntos | 2 |
 
-1. **Bratu (R4).** Caso matemático con referencia crítica analítica, integración por producto PI2, estimadores adjuntos y controlador asintótico. **Aquí se adjuntan las figuras, el código fuente original R4 y los CSV para lograr reproducibilidad completa.**
-2. **Viga inicialmente recta (R7).** Modelo Euler–Bernoulli con cinemática axial de von Kármán, acortamiento axial impuesto supercrítico y carga transversal central. Incluye código Python, referencias modal/espectral, continuación, Moore–Spence, refinamiento, estimadores y verificaciones dirigidas.
+Nyström discretiza el operador; Moore–Spence localiza el fold. R7 incluye continuación pseudo-arco para explorar la rama. Los estimadores reducido y aumentado aproximan la corrección entre niveles; el controlador original se conserva. No son cotas certificadas del error continuo, ni se demuestra ahorro de coste evitando el fold fino. El refinamiento es global.
 
-**Importante:** el pandeo axial inicial de la viga perfecta es una bifurcación de Euler. El *fold* se localiza en la trayectoria con carga transversal, sobre una rama previamente pandeada. El modelo no simula el salto dinámico ni certifica una resistencia estructural real.
+R7 modela una viga inicialmente recta, biarticulada, con acortamiento axial impuesto y carga central. La equivalencia con las ecuaciones estáticas de Chen y Hung (2012), DOI: 10.1016/j.apm.2011.09.013, se verifica para el régimen simétrico e*=1.2. La fórmula explícita del artículo para el régimen asimétrico no se aplica a este caso. La referencia trigonométrica se deriva del modelo continuo; no es validación experimental ni dinámica.
 
 ## Estructura
 
-```text
-TFM-Newton-Nystrom-Folds/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── bratu/
-│   ├── README.md
-│   └── figuras/
-├── viga_recta/
-    ├── README.md
-    ├── modelo_recta.py
-    ├── green_nystrom_base.py
-    ├── referencia_espectral_recta.py
-    ├── estudio.py
-    ├── continuacion_recta.py
-    ├── verificar.py
-    ├── graficos.py
-    ├── resultados/
-    └── figuras/
+- `bratu/`: código original R4, datos auditados y archivados, figuras.
+- `viga_recta/`: código original R7, resultados archivados, figuras.
+- `verificacion/Bratu_PI2/`: verificación independiente de PI2.
+- `verificacion/Chen_Hung/`: comparación modal y trigonométrica.
+- `ejemplos/`: diagnóstico del recorrido integral del Anexo B.
+- `docs/`: informes de auditoría (redactados para la memoria; algunas rutas se refieren al proyecto LaTeX).
 
-```
+## Reproducción
 
-## Reproducción del caso estructural R7
-
-Requisitos: Python 3.10 o superior, NumPy, SciPy y Matplotlib.
+Desde la raíz del repositorio, en un entorno virtual con Python 3.13.5 para repetir el entorno auditado:
 
 ```bash
-python -m pip install -r requirements.txt
-cd viga_recta
-python referencia_espectral_recta.py
-python estudio.py
-python continuacion_recta.py
-python verificar.py
-python graficos.py
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-auditoria.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
+python bratu/verificar_R4.py
+(cd viga_recta && python referencia_espectral_recta.py && python estudio.py && python continuacion_recta.py && python verificar.py && python graficos.py)
+(cd verificacion/Bratu_PI2 && python verificacion_PI2_Bratu_independiente.py)
+python verificacion/Chen_Hung/verificar_chen_hung.py
+python ejemplos/verificar_recorrido.py
 ```
 
-La ejecución completa del código puede consumir tiempo de cálculo significativo. Para evitar variaciones de paralelismo numérico, el estudio original fijó `OPENBLAS_NUM_THREADS=1` antes de ejecutar las rutinas.
+En Windows PowerShell, activar con `.venv\Scripts\Activate.ps1` y definir cada variable con `$env:OPENBLAS_NUM_THREADS="1"`, `$env:OMP_NUM_THREADS="1"`, `$env:MPLBACKEND="Agg"`. Ejecutar las instrucciones de cada carpeta individualmente.
 
-Los archivos en `viga_recta/resultados/` corresponden a la campaña R7 archivada; están incluidos para facilitar auditoría antes de repetir los cálculos.
+Las ejecuciones pueden sobrescribir CSV y figuras de salida; preservar una copia o usar una rama de trabajo. Los tiempos y últimas cifras pueden variar según plataforma y BLAS. Los CSV conservan precisión completa; el redondeo de la memoria es de presentación.
 
-## Alcance y evidencia
+## Citación y difusión
 
-El error adjunto se utiliza para predecir correcciones del parámetro crítico **entre niveles discretos**. La efectividad próxima a uno no equivale a una cota rigurosa del error respecto al problema continuo. La comparación espectral de la viga recta es una verificación numérica independiente dentro de las mismas hipótesis del modelo, no validación experimental.
-
-## Documentación
-
-- `viga_recta/TFM_R7_VigaRecta_Fold.pdf`: nota técnica R7.
-
-## Antes de publicar
-
-Material sujeto a la Revisión con el Tutor acorde a las normas de difusión del TFM. La publicación de este código no implica atribuir novedad original a las técnicas previas de Nyström, Moore–Spence o estimación adjunta.
-
-**Estado de reproducibilidad:** R7 contiene los scripts y datos originales; la reproducción completa de R4 requiere añadir su paquete original.
+Versión propuesta para la tercera entrega: `v0.2.0` (crear etiqueta después de publicar y verificar los archivos). La licencia y las condiciones de difusión deben ser confirmadas por el autor y la universidad antes de asignar una licencia abierta. No se incluyen artículos de terceros ni la memoria completa.

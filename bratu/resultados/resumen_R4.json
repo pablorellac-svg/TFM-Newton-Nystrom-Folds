@@ -13,15 +13,15 @@
   ],
   "metodos": [
     "SG: Simpson global",
-    "PI2: producto con interpolación cuadrática"
+    "PI2: producto con interpolaciÃ³n cuadrÃ¡tica"
   ],
   "seguridad": 1.25,
   "certificado": false,
-  "adaptacion": "Global; duplicación de subintervalos; no selección local",
+  "adaptacion": "Global; duplicaciÃ³n de subintervalos; no selecciÃ³n local",
   "version": {
-    "python": "3.14.0",
-    "numpy": "2.4.4",
-    "scipy": "1.17.1"
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
   },
   "sha256_script": "8a0e09401b785838393b2e0eed9fa1fff69dfbed21b72db483ebd368bce376ad"
 }

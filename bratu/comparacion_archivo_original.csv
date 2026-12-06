@@ -1,0 +1,17 @@
+archivo,filas_archivadas,filas_ejecutadas,campos_excluidos,diferencias
+controlador_R4.csv,10,10,,0
+convergencia_R4.csv,12,12,setup_seconds;solve_seconds,0
+estado_PI2_n11.csv,11,11,,0
+estado_PI2_n161.csv,161,161,,0
+estado_PI2_n21.csv,21,21,,0
+estado_PI2_n321.csv,321,321,,0
+estado_PI2_n41.csv,41,41,,0
+estado_PI2_n81.csv,81,81,,0
+estado_SG_n11.csv,11,11,,0
+estado_SG_n161.csv,161,161,,0
+estado_SG_n21.csv,21,21,,0
+estado_SG_n321.csv,321,321,,0
+estado_SG_n41.csv,41,41,,0
+estado_SG_n81.csv,81,81,,0
+estimadores_R4.csv,10,10,estimacion_seconds,0
+traza_controlador_R4.csv,53,53,,0
