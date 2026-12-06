@@ -24,11 +24,13 @@ OPENBLAS_NUM_THREADS=1 python estudio.py
 OPENBLAS_NUM_THREADS=1 python continuacion_recta.py
 OPENBLAS_NUM_THREADS=1 python verificar.py
 OPENBLAS_NUM_THREADS=1 python graficos.py
-pdflatex -interaction=nonstopmode -halt-on-error TFM_R7_VigaRecta_Fold.tex
-pdflatex -interaction=nonstopmode -halt-on-error TFM_R7_VigaRecta_Fold.tex
 ```
 
 `green_nystrom_base.py` contiene el operador Green y el corrector Moore–Spence **reutilizados y preservados de la campaña R6**, incluido su encabezado original; `modelo_recta.py` impone `z0=0` y cambia expresamente la condición axial a acortamiento prescrito. No se requieren los archivos anteriores para ejecutar este paquete.
+
+## Fuentes LaTeX
+
+Este anexo contiene los scripts y resultados de la campaña R7; la exposición y sus figuras se incluyen en la memoria MIMC principal. No es necesario compilar la nota técnica independiente del paquete R7 original.
 
 ## Estructura
 
@@ -40,7 +42,6 @@ pdflatex -interaction=nonstopmode -halt-on-error TFM_R7_VigaRecta_Fold.tex
 - `verificar.py`: 22 verificaciones matemático-numéricas, incluido Jacobiano y Hessiano por diferencias finitas.
 - `graficos.py`: figuras construidas a partir de los resultados CSV.
 - `resultados/`: convergencia, estimadores, estudio de compresión, controlador, continuación, verificaciones y metadatos.
-- `TFM_R7_VigaRecta_Fold.{tex,pdf}`: nota técnica independiente de 4 páginas.
 
 ## Límites y distinciones
 

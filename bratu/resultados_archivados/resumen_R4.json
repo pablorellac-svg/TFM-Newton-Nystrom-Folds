@@ -1,0 +1,27 @@
+{
+  "lambda_exacta": 3.513830719125161,
+  "error_momentos": 4.163336342344337e-17,
+  "error_jacobiano": 1.3088619077450403e-10,
+  "controles_superados": true,
+  "niveles": [
+    11,
+    21,
+    41,
+    81,
+    161,
+    321
+  ],
+  "metodos": [
+    "SG: Simpson global",
+    "PI2: producto con interpolación cuadrática"
+  ],
+  "seguridad": 1.25,
+  "certificado": false,
+  "adaptacion": "Global; duplicación de subintervalos; no selección local",
+  "version": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "sha256_script": "8a0e09401b785838393b2e0eed9fa1fff69dfbed21b72db483ebd368bce376ad"
+}

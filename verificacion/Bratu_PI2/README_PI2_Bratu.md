@@ -1,0 +1,3 @@
+# Bratu PI2 — verificación independiente
+
+Ejecutar `python verificacion_PI2_Bratu_independiente.py` desde esta carpeta (requiere NumPy y SciPy). El CSV y el registro de ejecución incluidos corresponden a la reconstrucción independiente de los seis niveles PI2 del informe R4. Se usa una inicialización trigonométrica, no la solución exacta, para Newton; la referencia exacta sirve para medir el error. No es una copia ni una auditoría de identidad del código original R4 y no ejecuta todos los módulos de adjuntos y controlador de esa campaña. La demostración se encuentra en la memoria principal, apartado de integración por producto.
